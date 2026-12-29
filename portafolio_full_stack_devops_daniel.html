@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daniel | Ingeniero de Software Full-Stack & DevOps</title>
+    <meta name="description" content="Portafolio de Daniel, Ingeniero de Software Full-Stack + DevOps con más de 5 años de experiencia en sistemas corporativos, ERP, e-commerce, landing pages y agentes de IA.">
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        slate: {
+                            850: '#151e2e',
+                            950: '#090d16',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS para efectos sutiles de acento y fondo -->
+    <style>
+        body {
+            background-color: #090d16;
+            color: #e2e8f0;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(6, 182, 212, 0.08) 0px, transparent 50%),
+                radial-gradient(at 100% 20%, rgba(99, 102, 241, 0.08) 0px, transparent 50%),
+                radial-gradient(at 50% 100%, rgba(6, 182, 212, 0.05) 0px, transparent 50%);
+            background-attachment: fixed;
+        }
+
+        /* Efecto hover translúcido con color de acento (sin overlays oscuros/grises) */
+        .project-card {
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                        border-color 0.3s ease,
+                        background-color 0.3s ease,
+                        box-shadow 0.3s ease;
+        }
+        .project-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(34, 211, 238, 0.45);
+            background-color: rgba(6, 182, 212, 0.05);
+            box-shadow: 0 12px 32px -8px rgba(6, 182, 212, 0.16),
+                        0 0 0 1px rgba(99, 102, 241, 0.15);
+        }
+
+        /* Efecto de brillo sutil en la foto de perfil */
+        .avatar-ring {
+            background: linear-gradient(135deg, #22d3ee, #6366f1, #22d3ee);
+            background-size: 200% 200%;
+            animation: gradientShift 6s ease infinite;
+        }
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+
+    <!-- Navbar Fija y Translúcida -->
+    <header class="sticky top-0 z-50 backdrop-blur-md bg-slate-950/75 border-b border-slate-800/70">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="#inicio" class="text-lg font-bold tracking-tight text-white flex items-center gap-2">
+                <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-500 to-indigo-600 flex items-center justify-center text-sm font-extrabold text-white shadow-lg shadow-cyan-500/20">
+                    D
+                </span>
+                <span>Daniel<span class="text-cyan-400">.dev</span></span>
+            </a>
+
+            <!-- Navegación Desktop -->
+            <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+                <a href="#perfil" class="hover:text-cyan-400 transition-colors">Perfil</a>
+                <a href="#proyectos" class="hover:text-cyan-400 transition-colors">Proyectos</a>
+                <a href="#stack" class="hover:text-cyan-400 transition-colors">Stack Técnico</a>
+                <a href="#experiencia" class="hover:text-cyan-400 transition-colors">Experiencia</a>
+                <a href="#contacto" class="px-4 py-2 rounded-xl bg-cyan-500/10 text-cyan-300 border border-cyan-500/30 hover:bg-cyan-500/20 hover:border-cyan-400 transition-all">
+                    Contactar
+                </a>
+            </nav>
+
+            <!-- Botón Menú Móvil -->
+            <button id="menu-btn" aria-label="Abrir menú" class="md:hidden p-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/60 transition-colors">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Menú Móvil Desplegable -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-800/70 bg-slate-950/95 backdrop-blur-md">
+            <nav class="flex flex-col px-4 py-4 gap-3 text-sm font-medium text-slate-300">
+                <a href="#perfil" class="mobile-link py-2 hover:text-cyan-400">Perfil</a>
+                <a href="#proyectos" class="mobile-link py-2 hover:text-cyan-400">Proyectos</a>
+                <a href="#stack" class="mobile-link py-2 hover:text-cyan-400">Stack Técnico</a>
+                <a href="#experiencia" class="mobile-link py-2 hover:text-cyan-400">Experiencia</a>
+                <a href="#contacto" class="mobile-link py-2.5 text-center rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 text-white font-semibold mt-1">
+                    Contactar
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- 1. ENCABEZADO / HERO -->
+        <section id="inicio" class="pt-16 pb-16 sm:pt-24 sm:pb-24 text-center">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/25 text-cyan-300 text-xs sm:text-sm font-medium mb-6">
+                <span class="relative flex h-2 w-2">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-cyan-400"></span>
+                </span>
+                Full-Stack Developer & DevOps Engineer
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight max-w-4xl mx-auto">
+                Soluciones de Software Escalables &amp; 
+                <span class="bg-gradient-to-r from-cyan-400 via-sky-400 to-indigo-400 bg-clip-text text-transparent">
+                    Arquitectura en la Nube
+                </span>
+            </h1>
+
+            <p class="mt-6 text-base sm:text-lg text-slate-300 max-w-3xl mx-auto leading-relaxed">
+                Mi nombre es <strong class="text-white font-semibold">Daniel</strong>, ingeniero de software Full-Stack + DevOps con más de 5 años de experiencia construyendo sistemas corporativos robustos integrados con ERP, aplicaciones a la medida, e-commerce, landing pages y conocimientos en agentes de IA.
+            </p>
+
+            <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#proyectos" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 text-white font-semibold shadow-lg shadow-cyan-500/25 hover:shadow-cyan-500/40 hover:opacity-95 transition-all flex items-center justify-center gap-2">
+                    <span>Ver Proyectos</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                    </svg>
+                </a>
+                <a href="#contacto" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-slate-900/80 border border-slate-700 text-slate-200 font-semibold hover:border-cyan-400/60 hover:text-white hover:bg-slate-800/70 transition-all flex items-center justify-center gap-2">
+                    <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                    </svg>
+                    <span>Contactar</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- 2. PERFIL (FOTO, NOMBRE, ROL Y DISPONIBILIDAD) -->
+        <section id="perfil" class="py-12 sm:py-16">
+            <div class="rounded-3xl bg-slate-900/60 border border-slate-800/80 backdrop-blur-sm p-6 sm:p-10 shadow-xl">
+                <div class="flex flex-col md:flex-row items-center gap-8 md:gap-10">
+                    
+                    <!-- Espacio circular para Foto de Perfil -->
+                    <div class="relative shrink-0">
+                        <div class="avatar-ring p-1 rounded-full shadow-xl shadow-cyan-500/15">
+                            <div class="w-36 h-36 sm:w-44 sm:h-44 rounded-full overflow-hidden bg-slate-900 border-4 border-slate-950">
+                                <!-- REEMPLAZA ESTE SRC POR TU FOTO REAL (ej. "assets/daniel.jpg") -->
+                                <img 
+                                    src="src\WhatsApp Image 2026-12-29 at 2.38.31 PM.jpeg" 
+                                    onerror="this.src='https://placehold.co/400x400/0f172a/22d3ee?text=D'"
+                                    alt="Foto de perfil de Daniel"
+                                    class="w-full h-full object-cover"
+                                >
+                            </div>
+                        </div>
+                        <span title="Disponible para proyectos" class="absolute bottom-2 right-2 w-6 h-6 rounded-full bg-emerald-500 border-4 border-slate-950"></span>
+                    </div>
+
+                    <!-- Información Principal -->
+                    <div class="text-center md:text-left flex-1">
+                        <div class="flex flex-wrap items-center justify-center md:justify-start gap-2.5 mb-3">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-300 border border-emerald-500/25">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                                Disponible para Freelance &amp; Consultoría
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-indigo-500/10 text-indigo-300 border border-indigo-500/25">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                </svg>
+                                Colombia / Remoto
+                            </span>
+                        </div>
+
+                        <h2 class="text-2xl sm:text-3xl font-bold text-white">Daniel</h2>
+                        <p class="text-cyan-400 font-medium text-base sm:text-lg mt-0.5">
+                            Ingeniero de Software Full-Stack &amp; DevOps
+                        </p>
+
+                        <p class="mt-4 text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl">
+                            Especializado en transformar requerimientos de negocio complejos en plataformas web confiables, seguras y de alto rendimiento. Desde integraciones empresariales con ERP y automatización en la nube con Azure/CI-CD, hasta soluciones modernas impulsadas por Inteligencia Artificial.
+                        </p>
+
+                        <!-- Métricas rápidas -->
+                        <div class="mt-6 grid grid-cols-3 gap-4 max-w-md mx-auto md:mx-0 pt-5 border-t border-slate-800/80">
+                            <div>
+                                <div class="text-xl sm:text-2xl font-bold text-white">+5</div>
+                                <div class="text-xs text-slate-400">Años Exp.</div>
+                            </div>
+                            <div>
+                                <div class="text-xl sm:text-2xl font-bold text-cyan-400">ERP</div>
+                                <div class="text-xs text-slate-400">Integraciones</div>
+                            </div>
+                            <div>
+                                <div class="text-xl sm:text-2xl font-bold text-indigo-400">CI/CD</div>
+                                <div class="text-xs text-slate-400">Cloud &amp; IA</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. PROYECTOS -->
+        <section id="proyectos" class="py-14 sm:py-20">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+                <div>
+                    <span class="text-cyan-400 text-sm font-semibold uppercase tracking-wider">Portafolio</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Proyectos Destacados</h2>
+                </div>
+                <p class="text-slate-400 text-sm max-w-md">
+                    Selección de sistemas corporativos, plataformas web y soluciones de automatización desarrolladas.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                
+                <!-- Proyecto 1 -->
+                <article class="project-card rounded-2xl bg-slate-900/60 border border-slate-800/80 p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/25 flex items-center justify-center text-cyan-400">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                                </svg>
+                            </span>
+                            <span class="text-xs font-medium text-cyan-300 bg-cyan-500/10 px-2.5 py-1 rounded-full">Corporativo &amp; ERP</span>
+                        </div>
+
+                        <h3 class="text-lg sm:text-xl font-bold text-white mb-2">
+                            Sistema Corporativo de Gestión Logística y Activos
+                        </h3>
+                        <p class="text-slate-300 text-sm leading-relaxed mb-5">
+                            Plataforma integral con integración ERP, control de mantenimiento preventivo/correctivo, trazabilidad de activos y seguridad basada en roles (RBAC).
+                        </p>
+
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-800/90 text-cyan-200 border border-slate-700/80">.NET 8</span>
+                            <span class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-800/90 text-cyan-200 border border-slate-700/80">C#</span>
+                            <span class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-800/90 text-indigo-200 border border-slate-700/80">Angular 19</span>
+                            <span class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-800/90 text-slate-200 border border-slate-700/80">SQL Server</span>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-800/70 flex items-center justify-between">
+                        <a href="https://sigaprbs.postobon.com.co/Front" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-semibold text-cyan-400 hover:text-cyan-300 transition-colors">
+                            <span>Ver proyecto</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                            </svg>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Proyecto 2 -->
+                <article class="project-card rounded-2xl bg-slate-900/60 border border-slate-800/80 p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="w-10 h-10 rounded-xl bg-indigo-500/10 border border-indigo-500/25 flex items-center justify-center text-indigo-400">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+                                </svg>
+                            </span>
+                            <span class="text-xs font-medium text-indigo-300 bg-indigo-500/10 px-2.5 py-1 rounded-full">E-Commerce</span>
+                        </div>
+
+                        <h3 class="text-lg sm:text-xl font-bold text-white mb-2">
+                            Sistema de facturacion electronica
+                        </h3>
+                        <p class="text-slate-300 text-sm leading-relaxed mb-5">
+                            Sistema de facturación electrónica de Postobon el cual permite generar, enviar y gestionar facturas de manera digital cumpliendo con la normativa vigente.
+                        </p>
+
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-800/90 text-indigo-200 border border-slate-700/80">Angular</span>
+                            <span class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-800/90 text-cyan-200 border border-slate-700/80">.NET Core</span>
+                            <span class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-800/90 text-sky-200 border border-slate-700/80">Tailwind CSS</span>
+                            <span class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-800/90 text-slate-200 border border-slate-700/80">Azure</span>
+                            <span class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-800/90 text-slate-200 border border-slate-700/80">Pasarela de Pagos</span>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-800/70 flex items-center justify-between">
+                        <a href="https://smswapwbwebfrontprbs.azurewebsites.net/pagina-inicio/pagina-inicio-monitor" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-semibold text-cyan-400 hover:text-cyan-300 transition-colors">
+                            <span>Ver proyecto</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                            </svg>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Proyecto 3 -->
+                <article class="project-card rounded-2xl bg-slate-900/60 border border-slate-800/80 p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/25 flex items-center justify-center text-cyan-400">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                                </svg>
+                            </span>
+                            <span class="text-xs font-medium text-cyan-300 bg-cyan-500/10 px-2.5 py-1 rounded-full">IA &amp; RAG</span>
+                        </div>
+
+                        <h3 class="text-lg sm:text-xl font-bold text-white mb-2">
+                           Landing Page Fotografico
+                        </h3>
+                        <p class="text-slate-300 text-sm leading-relaxed mb-5">
+                           Landing page fotográfica para mostrar y promocionar trabajos de fotografía profesional.
+                        </p>
+
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-800/90 text-cyan-200 border border-slate-700/80">Python</span>
+                            <span class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-800/90 text-indigo-200 border border-slate-700/80">LangChain</span>
+                            <span class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-800/90 text-sky-200 border border-slate-700/80">Vector Embeddings</span>
+                            <span class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-800/90 text-slate-200 border border-slate-700/80">API REST</span>
+                            <span class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-800/90 text-slate-200 border border-slate-700/80">Docker</span>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-800/70 flex items-center justify-between">
+                        <a href="https://danielmao21.github.io/proyectoPersonalSofia/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-semibold text-cyan-400 hover:text-cyan-300 transition-colors">
+                            <span>Ver proyecto</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                            </svg>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Proyecto 4 -->
+                <article class="project-card rounded-2xl bg-slate-900/60 border border-slate-800/80 p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="w-10 h-10 rounded-xl bg-indigo-500/10 border border-indigo-500/25 flex items-center justify-center text-indigo-400">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                                </svg>
+                            </span>
+                            <span class="text-xs font-medium text-indigo-300 bg-indigo-500/10 px-2.5 py-1 rounded-full">Landing &amp; CI/CD</span>
+                        </div>
+
+                        <h3 class="text-lg sm:text-xl font-bold text-white mb-2">
+                            Landing Page de Alta Conversión &amp; Analytics
+                        </h3>
+                        <p class="text-slate-300 text-sm leading-relaxed mb-5">
+                            Sitio web ultra rápido optimizado para SEO y conversión, con diseño responsivo mobile-first y despliegue continuo automatizado mediante GitHub Actions.
+                        </p>
+
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-800/90 text-sky-200 border border-slate-700/80">HTML5</span>
+                            <span class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-800/90 text-cyan-200 border border-slate-700/80">Tailwind CSS</span>
+                            <span class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-800/90 text-indigo-200 border border-slate-700/80">JavaScript</span>
+                            <span class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-800/90 text-slate-200 border border-slate-700/80">GitHub Actions</span>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-800/70 flex items-center justify-between">
+                        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-semibold text-cyan-400 hover:text-cyan-300 transition-colors">
+                            <span>Ver proyecto</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                            </svg>
+                        </a>
+                        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="text-xs text-slate-400 hover:text-white transition-colors">
+                            Ver código →
+                        </a>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- 4. STACK TÉCNICO -->
+        <section id="stack" class="py-14 sm:py-20">
+            <div class="mb-10">
+                <span class="text-cyan-400 text-sm font-semibold uppercase tracking-wider">Tecnologías</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Stack Técnico</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                
+                <!-- Backend -->
+                <div class="rounded-2xl bg-slate-900/60 border border-slate-800/80 p-6 hover:border-cyan-500/35 transition-colors">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="p-2 rounded-lg bg-cyan-500/10 text-cyan-400">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2"/>
+                            </svg>
+                        </span>
+                        <h3 class="text-base font-bold text-white">Backend</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-800/90 text-slate-200 border border-slate-700/70">.NET 8 / 10</span>
+                        <span class="px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-800/90 text-slate-200 border border-slate-700/70">C#</span>
+                        <span class="px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-800/90 text-slate-200 border border-slate-700/70">Python</span>
+                        <span class="px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-800/90 text-slate-200 border border-slate-700/70">Node.js</span>
+                        <span class="px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-800/90 text-slate-200 border border-slate-700/70">APIs RESTful</span>
+                    </div>
+                </div>
+
+                <!-- Frontend -->
+                <div class="rounded-2xl bg-slate-900/60 border border-slate-800/80 p-6 hover:border-indigo-500/35 transition-colors">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="p-2 rounded-lg bg-indigo-500/10 text-indigo-400">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
+                            </svg>
+                        </span>
+                        <h3 class="text-base font-bold text-white">Frontend</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-800/90 text-slate-200 border border-slate-700/70">Angular 19</span>
+                        <span class="px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-800/90 text-slate-200 border border-slate-700/70">TypeScript</span>
+                        <span class="px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-800/90 text-slate-200 border border-slate-700/70">Tailwind CSS</span>
+                        <span class="px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-800/90 text-slate-200 border border-slate-700/70">SCSS</span>
+                        <span class="px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-800/90 text-slate-200 border border-slate-700/70">HTML5</span>
+                    </div>
+                </div>
+
+                <!-- Bases de Datos & Datos -->
+                <div class="rounded-2xl bg-slate-900/60 border border-slate-800/80 p-6 hover:border-cyan-500/35 transition-colors">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="p-2 rounded-lg bg-cyan-500/10 text-cyan-400">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"/>
+                            </svg>
+                        </span>
+                        <h3 class="text-base font-bold text-white">Bases de Datos &amp; Datos</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-800/90 text-slate-200 border border-slate-700/70">Microsoft SQL Server</span>
+                        <span class="px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-800/90 text-slate-200 border border-slate-700/70">PostgreSQL</span>
+                        <span class="px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-800/90 text-slate-200 border border-slate-700/70">PySpark</span>
+                        <span class="px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-800/90 text-slate-200 border border-slate-700/70">Pandas</span>
+                    </div>
+                </div>
+
+                <!-- DevOps & Cloud -->
+                <div class="rounded-2xl bg-slate-900/60 border border-slate-800/80 p-6 hover:border-indigo-500/35 transition-colors sm:col-span-2 lg:col-span-2">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="p-2 rounded-lg bg-indigo-500/10 text-indigo-400">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/>
+                            </svg>
+                        </span>
+                        <h3 class="text-base font-bold text-white">DevOps &amp; Cloud</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-800/90 text-slate-200 border border-slate-700/70">Microsoft Azure</span>
+                        <span class="px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-800/90 text-slate-200 border border-slate-700/70">Azure Key Vault</span>
+                        <span class="px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-800/90 text-slate-200 border border-slate-700/70">Docker</span>
+                        <span class="px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-800/90 text-slate-200 border border-slate-700/70">GitHub Actions</span>
+                        <span class="px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-800/90 text-slate-200 border border-slate-700/70">CI/CD</span>
+                        <span class="px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-800/90 text-slate-200 border border-slate-700/70">Git</span>
+                    </div>
+                </div>
+
+                <!-- IA & Automatización -->
+                <div class="rounded-2xl bg-slate-900/60 border border-slate-800/80 p-6 hover:border-cyan-500/35 transition-colors">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="p-2 rounded-lg bg-cyan-500/10 text-cyan-400">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/>
+                            </svg>
+                        </span>
+                        <h3 class="text-base font-bold text-white">IA &amp; Automatización</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-800/90 text-slate-200 border border-slate-700/70">Agentes de IA</span>
+                        <span class="px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-800/90 text-slate-200 border border-slate-700/70">LangChain</span>
+                        <span class="px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-800/90 text-slate-200 border border-slate-700/70">Integraciones LLM</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 5. EXPERIENCIA EN COMPAÑÍAS (TIMELINE) -->
+        <section id="experiencia" class="py-14 sm:py-20">
+            <div class="mb-10">
+                <span class="text-cyan-400 text-sm font-semibold uppercase tracking-wider">Trayectoria</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Experiencia en Compañías</h2>
+            </div>
+
+            <div class="relative border-l border-slate-800 ml-3 sm:ml-4 space-y-8">
+                
+                <!-- Experiencia 1 -->
+                <div class="relative pl-8 sm:pl-10">
+                    <span class="absolute -left-2.5 top-1.5 w-5 h-5 rounded-full bg-cyan-500 border-4 border-slate-950 shadow-lg shadow-cyan-500/40"></span>
+                    <div class="rounded-2xl bg-slate-900/60 border border-slate-800/80 p-6">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+                            <h3 class="text-lg font-bold text-white">Ingeniero de Software Full-Stack &amp; DevOps</h3>
+                            <span class="text-xs font-medium px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-500/25 w-fit">
+                                2022 – Actualidad
+                            </span>
+                        </div>
+                        <p class="text-indigo-300 font-medium text-sm mb-3">Postobon S.A</p>
+                        <ul class="space-y-2 text-sm text-slate-300 list-disc list-inside marker:text-cyan-400">
+                            <li>Diseño y evolución de sistemas corporativos integrados con ERP como SAP y AS400 para la gestión logística, control de activos y facturacion electrónica.</li>
+                            <li>Implementación de pipelines CI/CD con GitHub Actions, Azure y gestión segura de secretos mediante Azure Key Vault.</li>
+                            <li>Desarrollo de arquitecturas modernas con .NET, Angular, SQL Server, Azure e integración de agentes de IA para automatización interna.</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 6. CONTACTO / CALL TO ACTION -->
+        <section id="contacto" class="py-14 sm:py-20">
+            <div class="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-indigo-950/60 border border-cyan-500/20 p-8 sm:p-12 text-center shadow-2xl">
+                <h2 class="text-2xl sm:text-3xl font-bold text-white">
+                    ¿Tienes un proyecto en mente?
+                </h2>
+                <p class="mt-3 text-slate-300 text-sm sm:text-base max-w-xl mx-auto">
+                    Estoy disponible para consultoría, desarrollo a la medida e integraciones empresariales. Hablemos sobre cómo llevar tu idea a producción.
+                </p>
+
+                <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+                    <!-- Correo -->
+                    <a href="mailto:contacto@danieldev.com" class="px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 text-white font-semibold shadow-lg shadow-cyan-500/20 hover:opacity-95 transition-all inline-flex items-center gap-2 text-sm">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                        </svg>
+                        <span>Enviar correo</span>
+                    </a>
+
+                    <!-- GitHub -->
+                    <a href="https://github.com/danielmao21" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-xl bg-slate-800/80 border border-slate-700 text-slate-200 font-semibold hover:border-cyan-400/60 hover:text-white transition-all inline-flex items-center gap-2 text-sm">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                            <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/>
+                        </svg>
+                        <span>GitHub</span>
+                    </a>
+
+                    <!-- LinkedIn -->
+                    <a href="https://www.linkedin.com/in/daniel-mateo-ortiz-33458b206/" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-xl bg-slate-800/80 border border-slate-700 text-slate-200 font-semibold hover:border-indigo-400/60 hover:text-white transition-all inline-flex items-center gap-2 text-sm">
+                        <svg class="w-4 h-4 text-sky-400" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                        </svg>
+                        <span>LinkedIn</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-slate-800/80 mt-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-400">
+            <p>© <span id="year"></span> Daniel — Ingeniero de Software Full-Stack &amp; DevOps. Todos los derechos reservados.</p>
+            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-cyan-400 font-mono text-xs">
+                v1.0.0
+            </span>
+        </div>
+    </footer>
+
+    <!-- JavaScript para menú móvil y año dinámico -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Año actual automático
+            const yearEl = document.getElementById('year');
+            if (yearEl) {
+                yearEl.textContent = new Date().getFullYear();
+            }
+
+            // Control del menú móvil
+            const menuBtn = document.getElementById('menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            if (menuBtn && mobileMenu) {
+                menuBtn.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                });
+
+                mobileLinks.forEach(link => {
+                    link.addEventListener('click', () => {
+                        mobileMenu.classList.add('hidden');
+                    });
+                });
+            }
+        });
+    </script>
+</body>
+</html>
